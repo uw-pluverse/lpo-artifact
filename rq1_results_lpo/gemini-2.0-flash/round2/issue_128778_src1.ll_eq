@@ -1,0 +1,8 @@
+define dso_local i1 @src(i64 %0) local_unnamed_addr #0 {
+  %2 = and i64 %0, 256
+  %3 = icmp eq i64 %2, 0
+  %4 = trunc i64 %0 to i1
+  %5 = xor i1 %4, true
+  %6 = and i1 %3, %5
+  ret i1 %6
+}

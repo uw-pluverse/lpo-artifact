@@ -1,0 +1,41 @@
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %0 = sext i32 %x to i128
+  %1 = ashr i32 %x, 31
+  %2 = sext i32 %1 to i128
+  %3 = shl nuw i128 %2, 64
+  %4 = or disjoint i128 %3, %0
+  ret i128 %4
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Target is more poisonous than source
+Example:
+i32 noundef %x = #x80000000 (2147483648, -2147483648)
+Source:
+i64 %coerce.sroa.0.0.extract.trunc = #xffffffff80000000 (18446744071562067968, -2147483648)
+i32 %#0 = #xffffffff (4294967295, -1)
+i64 %coerce.sroa.2.0.extract.trunc = #xffffffffffffffff (18446744073709551615, -1)
+i128 %x.sroa.2.0.insert.ext.i = #x0000000000000000ffffffffffffffff (18446744073709551615)
+i128 %x.sroa.2.0.insert.shift.i = #xffffffffffffffff0000000000000000 (340282366920938463444927863358058659840, -18446744073709551616)
+i128 %x.sroa.0.0.insert.ext.i = #x0000000000000000ffffffff80000000 (18446744071562067968)
+i128 %x.sroa.0.0.insert.insert.i = #xffffffffffffffffffffffff80000000 (340282366920938463463374607429620727808, -2147483648)
+Target:
+i128 %#0 = #xffffffffffffffffffffffff80000000 (340282366920938463463374607429620727808, -2147483648)
+i32 %#1 = #xffffffff (4294967295, -1)
+i128 %#2 = #xffffffffffffffffffffffffffffffff (340282366920938463463374607431768211455, -1)
+i128 %#3 = poison
+i128 %#4 = poison
+Source value: #xffffffffffffffffffffffff80000000 (340282366920938463463374607429620727808, -2147483648)
+Target value: poison```
+Please output a correct optimized function based on the error message.
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %0 = sext i32 %x to i64
+  %1 = ashr i32 %x, 31
+  %2 = sext i32 %1 to i64
+  %3 = zext i64 %2 to i128
+  %4 = shl nuw i128 %3, 64
+  %5 = zext i64 %0 to i128
+  %6 = or disjoint i128 %4, %5
+  ret i128 %6
+}

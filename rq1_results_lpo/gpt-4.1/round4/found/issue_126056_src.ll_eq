@@ -1,0 +1,10 @@
+define i128 @src(i32 noundef %x) {
+entry:
+  %x64 = sext i32 %x to i64
+  %upper = ashr i64 %x64, 63
+  %upper128 = zext i64 %upper to i128
+  %lower128 = zext i64 %x64 to i128
+  %shifted_upper = shl nuw i128 %upper128, 64
+  %result = or i128 %shifted_upper, %lower128
+  ret i128 %result
+}

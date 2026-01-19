@@ -1,0 +1,5 @@
+define i1 @src(i8 %arg) {
+  %and = and i8 %arg, 2
+  %cmp = icmp eq i8 %and, 0
+  ret i1 %cmp
+}

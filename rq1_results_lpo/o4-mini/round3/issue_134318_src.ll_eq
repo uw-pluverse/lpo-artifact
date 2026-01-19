@@ -1,0 +1,6 @@
+define noundef i8 @src(i8 noundef %x, i8 noundef %y, i8 noundef %z) {
+entry:
+  %tmp = sdiv i8 %x, %y
+  %res = sdiv i8 %tmp, %z
+  ret i8 %res
+}

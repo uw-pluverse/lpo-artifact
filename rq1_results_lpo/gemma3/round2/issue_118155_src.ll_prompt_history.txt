@@ -1,0 +1,25 @@
+assistant: define i8 @src(i8 %a) {
+  %1 = call i8 @llvm.max.i8(i8 %a, i8 10)
+  %sel = sub i8 %1, 10
+  ret i8 %sel
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Source is more defined than target
+Example:
+i8 %a = poison
+Source:
+i8 %#1 = poison
+i8 %sel = poison
+SOURCE MEMORY STATE
+===================
+NON-LOCAL BLOCKS:
+Block 0 >	size: 0	align: 1	alloc type: 0	alive: false	address: 0
+Block 1 >	size: 0	align: 1	alloc type: 0	alive: true	address: 4
+Target:
+Function @llvm.max.i8 triggered UB```
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i8 %a) {
+  %1 = call i8 @llvm.umax.i8(i8 %a, i8 10)
+  %sel = sub i8 %1, 10
+  ret i8 %sel
+}

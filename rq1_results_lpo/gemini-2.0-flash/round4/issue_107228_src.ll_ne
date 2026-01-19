@@ -1,0 +1,7 @@
+define i32 @src(i64 %3) #0 {
+entry:
+  %4 = icmp slt i64 %3, 0
+  %5 = zext i1 %4 to i32
+  %6 = xor i32 %5, 1
+  ret i32 %6
+}

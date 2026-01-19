@@ -1,0 +1,8 @@
+define i8 @src(i32 %input) {
+  %1 = icmp slt i32 %input, 0
+  %2 = select i1 %1, i32 0, i32 %input
+  %3 = icmp ult i32 %2, 256
+  %4 = select i1 %3, i32 %2, i32 255
+  %5 = trunc i32 %4 to i8
+  ret i8 %5
+}

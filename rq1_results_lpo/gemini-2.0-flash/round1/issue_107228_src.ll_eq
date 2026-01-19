@@ -1,0 +1,9 @@
+define i32 @src(i64 %3) #0 {
+entry:
+  %4 = add i64 %3, -1
+  %5 = xor i64 %3, -1
+  %6 = and i64 %4, %5
+  %7 = lshr i64 %6, 63
+  %8 = trunc i64 %7 to i32
+  ret i32 %8
+}

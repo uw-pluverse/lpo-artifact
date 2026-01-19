@@ -1,0 +1,36 @@
+assistant: define i1 @src(i8 range(i8 0, 4) %arg) {
+  %cmp = icmp eq i8 %arg, 1
+  ret i1 %cmp
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_1cvsnwe9:1:19: error: expected ')' at end of argument list
+define i1 @src(i8 range(i8 0, 4) %arg) {
+                  ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i8 %arg) {
+  %cmp = icmp eq i8 %arg, 1
+  ret i1 %cmp
+}
+
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i8 %arg = #x03 (3)
+Source:
+i8 %#range_0_%arg = #x03 (3)
+>> Jump to %#0
+i8 %add = #x02 (2)
+i8 %and = #x00 (0)
+i1 %cmp = #x1 (1)
+Target:
+i1 %cmp = #x0 (0)
+Source value: #x1 (1)
+Target value: #x0 (0)```
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i8 %arg) {
+  %and = and i8 %arg, 3
+  %cmp = icmp eq i8 %and, 1
+  ret i1 %cmp
+}
+

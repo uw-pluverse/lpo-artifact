@@ -1,0 +1,5 @@
+define i1 @src(i32 %0, i32 %1) local_unnamed_addr #0 {
+entry:
+  %2 = icmp ult i32 %0, %1
+  ret i1 %2
+}

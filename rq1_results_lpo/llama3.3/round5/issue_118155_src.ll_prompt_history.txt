@@ -1,0 +1,35 @@
+assistant: define i8 @src(i8 %a) {
+  ret i8 %a
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i8 %a = #x01 (1)
+Source:
+i8 %#1 = #x0a (10)
+i8 %sel = #x00 (0)
+Target:
+Source value: #x00 (0)
+Target value: #x01 (1)```
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i8 %a) {
+  %1 = call i8 @llvm.umax.i8(i8 %a, i8 10)
+  ret i8 %1
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i8 %a = #x03 (3)
+Source:
+i8 %#1 = #x0a (10)
+i8 %sel = #x00 (0)
+Target:
+i8 %#1 = #x0a (10)
+Source value: #x00 (0)
+Target value: #x0a (10)```
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i8 %a) {
+  %1 = call i8 @llvm.umax.i8(i8 %a, i8 10)
+  %sel = add i8 %1, -10
+  ret i8 %sel
+}

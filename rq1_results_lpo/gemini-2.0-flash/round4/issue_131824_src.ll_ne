@@ -1,0 +1,5 @@
+define i1 @src(i8 noundef %i, i8 noundef %i1) {
+bb:
+  %loadedv.i1.i.i = trunc i8 %i1 to i1
+  ret i1 %loadedv.i1.i.i
+}

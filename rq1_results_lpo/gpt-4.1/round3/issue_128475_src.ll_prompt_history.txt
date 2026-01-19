@@ -1,0 +1,28 @@
+assistant: define i32 @src(i32 %x) {
+  %result = xor i32 %x, -64
+  ret i32 %result
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i32 %x = #x00000000 (0)
+Source:
+i32 %#1 = #x0000003f (63)
+i32 %#2 = #x0000003f (63)
+i32 %#3 = #x00000000 (0)
+Target:
+i32 %result = #xffffffc0 (4294967232, -64)
+Source value: #x00000000 (0)
+Target value: #xffffffc0 (4294967232, -64)```
+Please output a correct optimized function based on the error message.
+assistant: already optimal
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_ko18t33t:1:1: error: expected top-level entity
+already optimal
+^
+
+Please output a correct optimized function based on the error message.
+assistant: define i32 @src(i32 %x) {
+  %result = xor i32 %x, -64
+  ret i32 %result
+}

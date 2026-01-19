@@ -1,0 +1,6 @@
+define i32 @src(i64 %3) #0 {
+entry:
+  %is_zero = icmp eq i64 %3, 0
+  %res = zext i1 %is_zero to i32
+  ret i32 %res
+}

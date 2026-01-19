@@ -1,0 +1,19 @@
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %and = and i64 %a, 0x1F
+  %mul = mul i64 %and, 32
+  %or = or i64 %mul, 32
+  ret i64 %or
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_18s5zqek:3:22: error: floating point constant invalid for type
+  %and = and i64 %a, 0x1F
+                     ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 32
+  %and = and i64 %add, -32
+  ret i64 %and
+}

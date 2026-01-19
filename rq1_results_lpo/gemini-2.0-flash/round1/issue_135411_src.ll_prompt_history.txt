@@ -1,0 +1,56 @@
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+user: Alive2 failed to verify the equivalence of the IR you provided. The error message is: 
+----------------------------------------
+define i64 @src(i64 %a) {
+#0:
+%shl = shl i64 %a, 5
+%add = add i64 %shl, 47
+%and = and i64 %add, -32
+ret i64 %and
+}
+=>
+define i64 @src(i64 %a) nofree willreturn memory(none) {
+#0:
+%shl = shl i64 %a, 5
+%add = add i64 %shl, 47
+%and = and i64 %add, -32
+ret i64 %and
+}
+ERROR: Timeout
+Please output a correct optimized function based on the error message.
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+user: Alive2 failed to verify the equivalence of the IR you provided. The error message is: 
+----------------------------------------
+define i64 @src(i64 %a) {
+#0:
+%shl = shl i64 %a, 5
+%add = add i64 %shl, 47
+%and = and i64 %add, -32
+ret i64 %and
+}
+=>
+define i64 @src(i64 %a) nofree willreturn memory(none) {
+#0:
+%shl = shl i64 %a, 5
+%add = add i64 %shl, 47
+%and = and i64 %add, -32
+ret i64 %and
+}
+ERROR: Timeout
+Please output a correct optimized function based on the error message.
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %tmp = add i64 %shl, 47
+  %and = and i64 %tmp, -32
+  ret i64 %and
+}

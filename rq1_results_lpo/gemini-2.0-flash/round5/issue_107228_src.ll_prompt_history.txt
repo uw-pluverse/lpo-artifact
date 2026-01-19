@@ -1,0 +1,54 @@
+assistant: define i32 @src(i64 %3) #0 {
+entry:
+  %and = and i64 %3, 1
+  %trunc = trunc i64 %and to i32
+  ret i32 %trunc
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i64 %#0 = #x0000000000000000 (0)
+Source:
+i64 %#1 = #xffffffffffffffff (18446744073709551615, -1)
+i64 %#2 = #xffffffffffffffff (18446744073709551615, -1)
+i64 %not.i.i20 = #xffffffffffffffff (18446744073709551615, -1)
+i64 %shr.i.i21 = #x0000000000000001 (1)
+i32 %#3 = #x00000001 (1)
+Target:
+i32 %#1 = #x00000000 (0)
+i32 %trunc = #x00000000 (0)
+Source value: #x00000001 (1)
+Target value: #x00000000 (0)```
+Please output a correct optimized function based on the error message.
+assistant: define i32 @src(i66 %3) #0 {
+entry:
+  %and = and i66 %3, 1
+  %trunc = trunc i66 %and to i32
+  ret i32 %trunc
+}
+user: Alive2 failed to verify the equivalence of the IR you provided. The error message is: 
+----------------------------------------
+define i32 @src(i64 %#0) {
+entry:
+%#1 = add i64 %#0, -1
+%#2 = xor i64 %#0, -1
+%not.i.i20 = and i64 %#1, %#2
+%shr.i.i21 = lshr i64 %not.i.i20, 63
+%#3 = trunc i64 %shr.i.i21 to i32
+ret i32 %#3
+}
+=>
+define i32 @src(i66 %#0) nofree willreturn memory(none) {
+entry:
+%#1 = trunc i66 %#0 to i32
+%trunc = and i32 %#1, 1
+ret i32 %trunc
+}
+ERROR: Signature mismatch between src and tgt
+Please output a correct optimized function based on the error message.
+assistant: define i32 @src(i64 %3) #0 {
+entry:
+  %and = and i64 %3, 1
+  %trunc = trunc i64 %and to i32
+  ret i32 %trunc
+}

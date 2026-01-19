@@ -1,0 +1,7 @@
+define i8 @src(i8 %a) {
+entry:
+  %cmp = icmp ult i8 %a, 10
+  %sub = sub i8 %a, 10
+  %res = select i1 %cmp, i8 0, i8 %sub
+  ret i8 %res
+}

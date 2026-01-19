@@ -1,0 +1,6 @@
+define i1 @src(i32 %0, ptr %p) local_unnamed_addr #0 {
+entry:
+  %1 = lshr i32 %0, 31
+  store i32 %1, ptr %p, align 1
+  ret i1 false
+}

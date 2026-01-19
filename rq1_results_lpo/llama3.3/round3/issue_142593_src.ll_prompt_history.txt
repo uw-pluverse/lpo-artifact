@@ -1,0 +1,56 @@
+assistant: define i1 @src(i32 %0, ptr writeonly %p) local_unnamed_addr #0 {
+entry:
+  %1 = icmp slt i32 %0, 0
+  %.lobit = lshr i32 %0, 31
+  store i32 %.lobit, ptr %p, align 1
+  %not. = xor i1 %1, true
+  ret i1 %not.
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i32 %#0 = #x00000000 (0)
+ptr nocapture noread initializes((0, 1)) %p = pointer(non-local, block_id=1, offset=0, attrs=7) / Address=#x02
+Source:
+i32 %.lobit = #x00000000 (0)
+i1 %#1 = #x0 (0)
+i1 %#2 = #x0 (0)
+i1 %not. = #x1 (1)
+i1 %common.ret1.op = #x0 (0)
+SOURCE MEMORY STATE
+===================
+NON-LOCAL BLOCKS:
+Block 0 >	size: 0	align: 1	alloc type: 0	alive: false	address: 0
+Block 1 >	size: 4	align: 1	alloc type: 0	alive: true	address: 2
+Target:
+i1 %#1 = #x1 (1)
+i32 %.lobit = #x00000000 (0)
+Source value: #x0 (0)
+Target value: #x1 (1)```
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i32 %0, ptr writeonly %p) local_unnamed_addr #0 {
+entry:
+  %.lobit = lshr i32 %0, 31
+  %1 = trunc nuw i32 %.lobit to i1
+  %2 = icmp slt i32 %0, 0
+  %not. = xor i1 %1, true
+  %common.ret1.op = select i1 %not., i1 %2, i1 false
+  store i32 %.lobit, ptr %p, align 1
+  ret i1 %common.ret1.op
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_vyys2qui:4:14: error: expected type
+  %1 = trunc nuw i32 %.lobit to i1
+             ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i32 %0, ptr writeonly %p) local_unnamed_addr #0 {
+entry:
+  %.lobit = lshr i32 %0, 31
+  %1 = trunc i32 %.lobit to i1
+  %2 = icmp slt i32 %0, 0
+  %not. = xor i1 %1, true
+  %common.ret1.op = select i1 %not., i1 %2, i1 false
+  store i32 %.lobit, ptr %p, align 1
+  ret i1 %common.ret1.op
+}

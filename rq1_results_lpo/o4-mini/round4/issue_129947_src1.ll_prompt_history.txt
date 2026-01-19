@@ -1,0 +1,20 @@
+assistant: define dso_local range(i32 1, -2147483647) i32 @src(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+entry:
+  %cmp = icmp ugt i32 %0, %1
+  %max = select i1 %cmp, i32 %0, i32 %1
+  %res = shl nuw i32 1, %max
+  ret i32 %res
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_ld6we7wn:1:18: error: expected type
+define dso_local range(i32 1, -2147483647) i32 @src(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+                 ^
+
+Please output a correct optimized function based on the error message.
+assistant: define dso_local i32 @src(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+entry:
+  %cmp = icmp ugt i32 %0, %1
+  %max = select i1 %cmp, i32 %0, i32 %1
+  %res = shl nuw i32 1, %max
+  ret i32 %res
+}

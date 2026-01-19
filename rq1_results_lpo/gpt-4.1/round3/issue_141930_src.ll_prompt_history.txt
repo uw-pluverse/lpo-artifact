@@ -1,0 +1,14 @@
+assistant: already optimal
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_6it775r_:1:1: error: expected top-level entity
+already optimal
+^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i16 %x) {
+  %spec.select7.i.i.i.i.i = call i16 @llvm.smax.i16(i16 %x, i16 -128)
+  %.08.i.i.i.i.i = call i16 @llvm.smin.i16(i16 %spec.select7.i.i.i.i.i, i16 127)
+  %trunc = trunc i16 %.08.i.i.i.i.i to i8
+  %cmp = icmp slt i8 %trunc, 0
+  ret i1 %cmp
+}

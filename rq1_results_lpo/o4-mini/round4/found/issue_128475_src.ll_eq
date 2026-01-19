@@ -1,0 +1,6 @@
+define i32 @src(i32 %x) {
+entry:
+  %0 = sub i32 0, %x
+  %1 = and i32 %0, 63
+  ret i32 %1
+}

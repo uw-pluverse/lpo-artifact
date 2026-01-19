@@ -1,0 +1,22 @@
+assistant: define i8 @src(i32 %input) {
+  %1 = icmp slt i32 %input, 0
+  %2 = zext i1 %1 to i8
+  %3 = min i32 %input, 255
+  %4 = trunc i32 %3 to i8
+  %5 = or i8 %2, %4
+  ret i8 %5
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_osnp8llx:4:8: error: expected instruction opcode
+  %3 = min i32 %input, 255
+       ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i32 %input) {
+  %1 = icmp slt i32 %input, 0
+  %2 = select i1 %1, i32 0, i32 %input
+  %3 = icmp ult i32 %2, 256
+  %4 = select i1 %3, i32 %2, i32 255
+  %5 = trunc i32 %4 to i8
+  ret i8 %5
+}

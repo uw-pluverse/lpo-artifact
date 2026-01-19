@@ -1,0 +1,6 @@
+define i1 @src(i8 %i, i8 %i1) {
+bb:
+  %0 = and i8 %i, %i1
+  %1 = icmp ne i8 %0, 0
+  ret i1 %1
+}

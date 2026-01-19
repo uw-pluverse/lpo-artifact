@@ -1,0 +1,5 @@
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %or = or i64 %shl, 32
+  ret i64 %or
+}

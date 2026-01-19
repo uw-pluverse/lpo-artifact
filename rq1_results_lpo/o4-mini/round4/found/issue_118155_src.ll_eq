@@ -1,0 +1,7 @@
+declare i8 @llvm.usub.sat.i8(i8, i8)
+
+define i8 @src(i8 %a) {
+entry:
+  %0 = call i8 @llvm.usub.sat.i8(i8 %a, i8 10)
+  ret i8 %0
+}

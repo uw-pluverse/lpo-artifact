@@ -1,0 +1,24 @@
+assistant: declare i32 @llvm.smax.i32(i32, i32)
+declare i32 @llvm.smin.i32(i32, i32)
+
+define i8 @src(i32 %input) {
+  %clamped_lower = tail call i32 @llvm.smax.i32(i32 %input, i32 0)
+  %clamped_upper = tail call i32 @llvm.smin.i32(i32 %clamped_lower, i32 255)
+  %result = trunc nuw i32 %clamped_upper to i8
+  ret i8 %result
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_orv9u2wx:7:19: error: expected type
+  %result = trunc nuw i32 %clamped_upper to i8
+                  ^
+
+Please output a correct optimized function based on the error message.
+assistant: declare i32 @llvm.smax.i32(i32, i32)
+declare i32 @llvm.smin.i32(i32, i32)
+
+define i8 @src(i32 %input) {
+  %clamped_lower = tail call i32 @llvm.smax.i32(i32 %input, i32 0)
+  %clamped_upper = tail call i32 @llvm.smin.i32(i32 %clamped_lower, i32 255)
+  %result = trunc i32 %clamped_upper to i8
+  ret i8 %result
+}

@@ -1,0 +1,41 @@
+assistant: define i1 @src(i16 %x) {
+  %cmp = icmp slt i16 %x, -128
+  %cmp1 = icmp sgt i16 %x, 127
+  %or = or i1 %cmp, %cmp1
+  ret i1 %or
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i16 %x = #x0082 (130)
+Source:
+i16 %spec.select7.i.i.i.i.i = #x0082 (130)
+i16 %.08.i.i.i.i.i = #x007f (127)
+i8 %trunc = #x7f (127)
+i1 %cmp = #x0 (0)
+Target:
+i16 %#1 = #x0002 (2)
+i1 %or = #x1 (1)
+Source value: #x0 (0)
+Target value: #x1 (1)```
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i16 %x) {
+  %cmp = icmp slt i16 %x, -128
+  %cmp1 = icmp sgt i16 %x, 127
+  %or = or i1 %cmp, %cmp1
+  %result = not i1 %or
+  ret i1 %result
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_bjbse94b:5:13: error: expected instruction opcode
+  %result = not i1 %or
+            ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i16 %x) {
+  %cmp = icmp slt i16 %x, -128
+  %cmp1 = icmp sgt i16 %x, 127
+  %or = or i1 %cmp, %cmp1
+  %not = xor i1 %or, true
+  ret i1 %not
+}

@@ -1,0 +1,5 @@
+define i1 @src(i8 %arg) {
+entry:
+  %res = trunc i8 %arg to i1
+  ret i1 %res
+}

@@ -1,0 +1,5 @@
+define dso_local i32 @src(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+  %tmp = tail call i32 @llvm.umax.i32(i32 %0, i32 %1)
+  %res = shl nuw i32 1, %tmp
+  ret i32 %res
+}

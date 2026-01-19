@@ -1,0 +1,6 @@
+define i32 @src(i64 %3) #0 {
+entry:
+  %cmp = icmp sgt i64 %3, 1
+  %res = select i1 %cmp, i32 0, i32 1
+  ret i32 %res
+}

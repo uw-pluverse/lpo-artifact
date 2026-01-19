@@ -1,0 +1,7 @@
+define i1 @src(i8 noundef %i, i8 noundef %i1) {
+bb:
+  %loadedv.i.i2.i = icmp eq i8 %i, 1
+  %loadedv.i1.i.i = icmp eq i8 %i1, 1
+  %i2 = select i1 %loadedv.i.i2.i, i1 %loadedv.i1.i.i, i1 false
+  ret i1 %i2
+}

@@ -1,0 +1,18 @@
+assistant: define i1 @src(i32 %0, ptr writeonly captures(none) initializes((0, 1)) %p) local_unnamed_addr #0 {
+common.ret1:
+  %.lobit = lshr i32 %0, 31
+  store i32 %.lobit, ptr %p, align 1
+  ret i1 false
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_5qjtdhot:1:38: error: expected ')' at end of argument list
+define i1 @src(i32 %0, ptr writeonly captures(none) initializes((0, 1)) %p) local_unnamed_addr #0 {
+                                     ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i32 %0, ptr writeonly %p) local_unnamed_addr #0 {
+common.ret1:
+  %.lobit = lshr i32 %0, 31
+  store i32 %.lobit, ptr %p, align 1
+  ret i1 false
+}

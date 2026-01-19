@@ -1,0 +1,50 @@
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Error: result does not match specified output
+;Input:
+;define i64 @src(i64 %a) {
+;  %shl = shl i64 %a, 5
+;  %add = add i64 %shl, 47
+;  %and = and i64 %add, -32
+;  ret i64 %and
+;}
+;Output:
+;define i64 @src(i64 %a) {
+;  %shl = shl i64 %a, 5
+;  %add = add i64 %shl, 47
+;  %and = and i64 %add, -32
+;  ret i64 %and
+;}
+;
+;stderr:
+;/tmp/webcompile/_15414_0.ll:3:17: error: Local variable %shl is not defined
+;  %add = add i64 %shl, 47
+;                ^
+;1 error generated.
+;
+;alive2: Verifier exited with an error code
+;
+;Transformation doesn't verify!
+;  Original source:
+;
+;define i64 @src(i64 %a) {
+;  %shl = shl i64 %a, 5
+;  %add = add i64 %shl, 47
+;  %and = and i64 %add, -32
+;  ret i64 %and
+;}
+;
+;  Transformed source:
+;
+;define i64 @src(i64 %a) {
+;  %shl = shl i64 %a, 5
+;  %add = add i64 %shl, 47
+;  %and = and i64 %add, -32
+;  ret i64 %and
+;}
+;
+;

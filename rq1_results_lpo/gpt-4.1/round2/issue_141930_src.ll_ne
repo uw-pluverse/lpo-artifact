@@ -1,0 +1,6 @@
+define i1 @src(i16 %x) {
+  %cmp2 = icmp slt i16 %x, -128
+  %cmp3 = icmp sgt i16 %x, 127
+  %result = or i1 %cmp2, %cmp3
+  ret i1 %result
+}

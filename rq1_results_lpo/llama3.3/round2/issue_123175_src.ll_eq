@@ -1,0 +1,5 @@
+define i8 @src(i8 %a, i8 %b, i8 %c) {
+    %1 = mul nsw nuw i8 %a, %b
+    %2 = mul nsw nuw i8 %1, %c
+    ret i8 %2
+}

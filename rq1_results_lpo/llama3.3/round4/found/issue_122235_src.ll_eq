@@ -1,0 +1,4 @@
+define i32 @src(i32 %x, i32 %y) {
+    %1 = shl i32 %x, %y
+    ret i32 %1
+}

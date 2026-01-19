@@ -1,0 +1,7 @@
+define i1 @src(i16 %v19, i64 %v20) {
+entry:
+  %0 = and i64 %v20, 65535
+  %conv = zext i16 %v19 to i64
+  %cmp = icmp ugt i64 %0, %conv
+  ret i1 %cmp
+}

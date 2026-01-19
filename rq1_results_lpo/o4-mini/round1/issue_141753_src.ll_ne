@@ -1,0 +1,5 @@
+define i1 @src(i8 %arg) {
+entry:
+  %cmp = icmp ne i8 %arg, 0
+  ret i1 %cmp
+}

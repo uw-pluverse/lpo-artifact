@@ -1,0 +1,7 @@
+define noundef i64 @src(i64 noundef %x) {
+  %add = add i64 %x, 1
+  %shl = shl nuw i64 %x, 1
+  %cmp = icmp ugt i64 %shl, %add
+  %sel = select i1 %cmp, i64 %shl, i64 %add
+  ret i64 %sel
+}

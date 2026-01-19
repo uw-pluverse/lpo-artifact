@@ -1,0 +1,54 @@
+assistant: define i1 @src(i16 %v19, i64 %v20) {
+entry:
+  %0 = trunc i64 %v20 to i16
+  %cmp = icmp ugt i16 %v19, %0
+  ret i1 %cmp
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Target's return value is more undefined
+Example:
+i16 %v19 = undef
+i64 %v20 = #x0000000000000000 (0)
+Source:
+i32 %#0 = #x00000000 (0)
+i32 %conv2 = #x00000000 (0)
+i32 %conv3 = #x00000003 (3)	[based on undef]
+i1 %cmp = #x0 (0)
+Target:
+i16 %#0 = #x0000 (0)
+i1 %cmp = #x0 (0)
+Source value: #x0 (0)
+Target value: #x0 (0)```
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i16 %v19, i64 %v20) {
+entry:
+  %0 = trunc i64 %v20 to i32
+  %conv2 = and i32 %0, 65535
+  %conv3 = zext i16 %v19 to i32
+  %cmp = icmp ugt i32 %conv3, %conv2
+  ret i1 %cmp
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Target's return value is more undefined
+Example:
+i16 %v19 = undef
+i64 %v20 = #x0000000000000000 (0)
+Source:
+i32 %#0 = #x00000000 (0)
+i32 %conv2 = #x00000000 (0)
+i32 %conv3 = #x00000003 (3)	[based on undef]
+i1 %cmp = #x0 (0)
+Target:
+i32 %#0 = #x00000000 (0)
+i32 %conv2 = #x00000000 (0)
+i32 %conv3 = #x00000000 (0)
+i1 %cmp = #x0 (0)
+Source value: #x0 (0)
+Target value: #x0 (0)```
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i16 %v19, i64 %v20) {
+entry:
+  %0 = trunc i64 %v20 to i16
+  %cmp = icmp ugt i16 %v19, %0
+  ret i1 %cmp
+}

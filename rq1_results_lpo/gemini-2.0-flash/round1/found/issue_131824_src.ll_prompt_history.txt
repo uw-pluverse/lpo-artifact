@@ -1,0 +1,48 @@
+assistant: define i1 @src(i8 range(i8 0, 2) noundef %i, i8 range(i8 0, 2) noundef %i1) {
+bb:
+  %i.trunc = trunc i8 %i to i1
+  %i1.trunc = trunc i8 %i1 to i1
+  %or = or i1 %i.trunc, %i1.trunc
+  ret i1 %or
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_f0i6xbs1:1:19: error: expected ')' at end of argument list
+define i1 @src(i8 range(i8 0, 2) noundef %i, i8 range(i8 0, 2) noundef %i1) {
+                  ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i8 noundef %i, i8 noundef %i1) {
+bb:
+  %i.trunc = trunc i8 %i to i1
+  %i1.trunc = trunc i8 %i1 to i1
+  %or = or i1 %i.trunc, %i1.trunc
+  ret i1 %or
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i8 noundef %i = #x01 (1)
+i8 noundef %i1 = #x00 (0)
+Source:
+i8 %#range_0_%i = #x01 (1)
+i8 %#range_1_%i1 = #x00 (0)
+>> Jump to %bb
+i1 %loadedv.i.i2.i = #x1 (1)
+i1 %loadedv.i1.i.i = #x0 (0)
+i1 %i2 = #x0 (0)
+i1 %cond.fr13 = #x0 (0)
+Target:
+i8 %#0 = #x01 (1)
+i8 %#1 = #x01 (1)
+i1 %or = #x1 (1)
+Source value: #x0 (0)
+Target value: #x1 (1)```
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i8 noundef %i, i8 noundef %i1) {
+bb:
+  %i.trunc = icmp ne i8 %i, 0
+  %i1.trunc = icmp ne i8 %i1, 0
+  %or = or i1 %i.trunc, %i1.trunc
+  ret i1 %or
+}
+

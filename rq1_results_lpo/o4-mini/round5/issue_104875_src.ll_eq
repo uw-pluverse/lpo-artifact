@@ -1,0 +1,9 @@
+define i8 @src(i32 %input) {
+entry:
+  %neg = icmp slt i32 %input, 0
+  %clamped_low = select i1 %neg, i32 0, i32 %input
+  %gt = icmp ugt i32 %clamped_low, 255
+  %clamped = select i1 %gt, i32 255, i32 %clamped_low
+  %res = trunc i32 %clamped to i8
+  ret i8 %res
+}

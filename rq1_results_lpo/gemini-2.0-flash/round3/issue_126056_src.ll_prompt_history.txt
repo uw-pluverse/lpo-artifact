@@ -1,0 +1,62 @@
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %ext = sext i32 %x to i64
+  %sh = ashr i32 %x, 31
+  %ext1 = sext i32 %sh to i64
+  %shl = shl i64 %ext1, 64
+  %or = or i64 %shl, %ext
+  %conv = zext i64 %or to i128
+  ret i128 %conv
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Target is more poisonous than source
+Example:
+i32 noundef %x = #x00000000 (0)
+Source:
+i64 %coerce.sroa.0.0.extract.trunc = #x0000000000000000 (0)
+i32 %#0 = #x00000000 (0)
+i64 %coerce.sroa.2.0.extract.trunc = #x0000000000000000 (0)
+i128 %x.sroa.2.0.insert.ext.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.2.0.insert.shift.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.0.0.insert.ext.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.0.0.insert.insert.i = #x00000000000000000000000000000000 (0)
+Target:
+Source value: #x00000000000000000000000000000000 (0)
+Target value: poison```
+Please output a correct optimized function based on the error message.
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %sext = sext i32 %x to i64
+  %ashr = ashr i32 %x, 31
+  %sext1 = sext i32 %ashr to i64
+  %shl = shl i64 %sext1, 64
+  %or = or i64 %sext, %shl
+  %zext = zext i64 %or to i128
+  ret i128 %zext
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Target is more poisonous than source
+Example:
+i32 noundef %x = #x00000000 (0)
+Source:
+i64 %coerce.sroa.0.0.extract.trunc = #x0000000000000000 (0)
+i32 %#0 = #x00000000 (0)
+i64 %coerce.sroa.2.0.extract.trunc = #x0000000000000000 (0)
+i128 %x.sroa.2.0.insert.ext.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.2.0.insert.shift.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.0.0.insert.ext.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.0.0.insert.insert.i = #x00000000000000000000000000000000 (0)
+Target:
+Source value: #x00000000000000000000000000000000 (0)
+Target value: poison```
+Please output a correct optimized function based on the error message.
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %sext = sext i32 %x to i64
+  %shr = ashr i32 %x, 31
+  %sext1 = sext i32 %shr to i64
+  %shl = shl i64 %sext1, 64
+  %or = or i64 %sext, %shl
+  %conv = zext i64 %or to i128
+  ret i128 %conv
+}

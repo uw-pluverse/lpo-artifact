@@ -1,0 +1,6 @@
+define dso_local i1 @src(i64 %0) local_unnamed_addr #0 {
+entry:
+  %1 = and i64 %0, 257
+  %2 = icmp eq i64 %1, 0
+  ret i1 %2
+}

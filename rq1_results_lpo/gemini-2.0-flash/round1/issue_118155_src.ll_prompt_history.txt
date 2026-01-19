@@ -1,0 +1,48 @@
+assistant: define i8 @src(i8 %a) {
+  %cmp = icmp ugt i8 %a, 10
+  %sel = select i1 %cmp, i8 %a, i8 0
+  ret i8 %sel
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i8 %a = #x0c (12)
+Source:
+i8 %#1 = #x0c (12)
+i8 %sel = #x02 (2)
+Target:
+i1 %cmp = #x1 (1)
+i8 %sel = #x0c (12)
+Source value: #x02 (2)
+Target value: #x0c (12)```
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i8 %a) {
+  %cmp = icmp ugt i8 %a, 10
+  %sub = sub i8 %a, 10
+  %sel = select i1 %cmp, i8 %sub, i8 0
+  ret i8 %sel
+}
+assistant: define i8 @src(i8 %a) {
+  %cmp = icmp ugt i8 %a, 10
+  %sel = select i1 %cmp, i8 %a, i8 0
+  ret i8 %sel
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i8 %a = #x0c (12)
+Source:
+i8 %#1 = #x0c (12)
+i8 %sel = #x02 (2)
+Target:
+i1 %cmp = #x1 (1)
+i8 %sel = #x0c (12)
+Source value: #x02 (2)
+Target value: #x0c (12)```
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i8 %a) {
+  %cmp = icmp ugt i8 %a, 10
+  %sub = sub i8 %a, 10
+  %sel = select i1 %cmp, i8 %sub, i8 0
+  ret i8 %sel
+}

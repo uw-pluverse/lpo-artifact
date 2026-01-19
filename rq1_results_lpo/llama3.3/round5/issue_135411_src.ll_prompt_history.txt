@@ -1,0 +1,61 @@
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %and = and i64 %shl, -32
+  ret i64 %and
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i64 %a = #x0000000000000000 (0)
+Source:
+i64 %shl = #x0000000000000000 (0)
+i64 %add = #x000000000000002f (47)
+i64 %and = #x0000000000000020 (32)
+Target:
+i64 %shl = #x0000000000000000 (0)
+Source value: #x0000000000000020 (32)
+Target value: #x0000000000000000 (0)```
+Please output a correct optimized function based on the error message.
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+becomes 
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %or = or i64 %shl, 32
+  %and = and i64 %or, -32
+  ret i64 %and
+}
+However the above is still not optimal so further optimize it to:
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %or = or i64 %shl, 32
+  ret i64 %or
+} 
+Since adding and then ANDing with -32 will result in same value as ORing. This optimization can further be optimized by applying constant folding:
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  ret i64 %shl
+}
+However it still not optimal 
+We see the original expression `(x << 5) + 47` and then an `AND -32`. We can simplify `(x << 5)` to a multiplication by 32. Therefore `(x * 32) + 47` can be written as `(x * 32) | 32`.
+This gives us final optimized result:
+define i64 @src(i64 %a) {
+  %mul = mul i64 %a, 32
+  %or = or i64 %mul, 32
+  ret i64 %or
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_74ftai1h:7:1: error: expected top-level entity
+becomes 
+^
+
+Please output a correct optimized function based on the error message.
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %or = or i64 %shl, 32
+  ret i64 %or
+}

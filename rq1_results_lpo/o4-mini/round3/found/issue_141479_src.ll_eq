@@ -1,0 +1,4 @@
+define i1 @src(i32 %0, i32 %1) local_unnamed_addr #0 {
+entry:
+  ret i1 false
+}

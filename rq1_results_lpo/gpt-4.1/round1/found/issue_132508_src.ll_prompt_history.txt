@@ -1,0 +1,13 @@
+assistant: already optimal
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_efyc2v8_:1:1: error: expected top-level entity
+already optimal
+^
+
+Please output a correct optimized function based on the error message.
+assistant: define i32 @src(i32 %0, i1 zeroext %1) {
+  %3 = zext i1 %1 to i32
+  %4 = icmp ule i32 %0, %3
+  %5 = zext i1 %4 to i32
+  ret i32 %5
+}

@@ -1,0 +1,6 @@
+define noundef i64 @src(i64 noundef %x) {
+  %is_zero = icmp eq i64 %x, 0
+  %shl_x = shl nuw i64 %x, 1
+  %res = select i1 %is_zero, i64 1, i64 %shl_x
+  ret i64 %res
+}

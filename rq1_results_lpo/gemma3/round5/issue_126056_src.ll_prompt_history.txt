@@ -1,0 +1,74 @@
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %0 = sext i32 %x to i64
+  %1 = zext i64 %0 to i128
+  %2 = shl nuw i128 %1, 64
+  %3 = ashr i32 %x, 31
+  %4 = sext i32 %3 to i64
+  %5 = zext i64 %4 to i128
+  %6 = or disjoint i128 %2, %5
+  ret i128 %6
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i32 noundef %x = #x00000001 (1)
+Source:
+i64 %coerce.sroa.0.0.extract.trunc = #x0000000000000001 (1)
+i32 %#0 = #x00000000 (0)
+i64 %coerce.sroa.2.0.extract.trunc = #x0000000000000000 (0)
+i128 %x.sroa.2.0.insert.ext.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.2.0.insert.shift.i = #x00000000000000000000000000000000 (0)
+i128 %x.sroa.0.0.insert.ext.i = #x00000000000000000000000000000001 (1)
+i128 %x.sroa.0.0.insert.insert.i = #x00000000000000000000000000000001 (1)
+Target:
+i64 %#0 = #x0000000000000001 (1)
+i128 %#1 = #x00000000000000000000000000000001 (1)
+i128 %#2 = #x00000000000000010000000000000000 (18446744073709551616)
+i32 %#3 = #x00000000 (0)
+i64 %#4 = #x0000000000000000 (0)
+i128 %#5 = #x00000000000000000000000000000000 (0)
+i128 %#6 = #x00000000000000010000000000000000 (18446744073709551616)
+Source value: #x00000000000000000000000000000001 (1)
+Target value: #x00000000000000010000000000000000 (18446744073709551616)```
+Please output a correct optimized function based on the error message.
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %0 = ashr i32 %x, 31
+  %1 = sext i32 %0 to i64
+  %2 = zext i64 %1 to i128
+  %3 = sext i32 %x to i64
+  %4 = zext i64 %3 to i128
+  %5 = or disjoint i128 %4, %2
+  ret i128 %5
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i32 noundef %x = #x80000000 (2147483648, -2147483648)
+Source:
+i64 %coerce.sroa.0.0.extract.trunc = #xffffffff80000000 (18446744071562067968, -2147483648)
+i32 %#0 = #xffffffff (4294967295, -1)
+i64 %coerce.sroa.2.0.extract.trunc = #xffffffffffffffff (18446744073709551615, -1)
+i128 %x.sroa.2.0.insert.ext.i = #x0000000000000000ffffffffffffffff (18446744073709551615)
+i128 %x.sroa.2.0.insert.shift.i = #xffffffffffffffff0000000000000000 (340282366920938463444927863358058659840, -18446744073709551616)
+i128 %x.sroa.0.0.insert.ext.i = #x0000000000000000ffffffff80000000 (18446744071562067968)
+i128 %x.sroa.0.0.insert.insert.i = #xffffffffffffffffffffffff80000000 (340282366920938463463374607429620727808, -2147483648)
+Target:
+i32 %#0 = #xffffffff (4294967295, -1)
+i32 %#1 = #xffffffff (4294967295, -1)
+i64 %#2 = #xffffffffffffffff (18446744073709551615, -1)
+i128 %#3 = #x0000000000000000ffffffffffffffff (18446744073709551615)
+Source value: #xffffffffffffffffffffffff80000000 (340282366920938463463374607429620727808, -2147483648)
+Target value: #x0000000000000000ffffffffffffffff (18446744073709551615)```
+Please output a correct optimized function based on the error message.
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %0 = ashr i32 %x, 31
+  %1 = sext i32 %0 to i64
+  %2 = zext i64 %1 to i128
+  %3 = sext i32 %x to i64
+  %4 = zext i64 %3 to i128
+  %5 = or i128 %4, %2
+  ret i128 %5
+}

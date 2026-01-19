@@ -1,0 +1,16 @@
+assistant: define i1 @src(i8 range(i8 0, 4) %arg) {
+  %cmp = icmp eq i8 %arg, 0
+  ret i1 %cmp
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_32zprfeo:1:19: error: expected ')' at end of argument list
+define i1 @src(i8 range(i8 0, 4) %arg) {
+                  ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i8 %arg) {
+  %add = add nsw i8 %arg, -1
+  %and = and i8 %add, -3
+  %cmp = icmp eq i8 %and, 0
+  ret i1 %cmp
+}

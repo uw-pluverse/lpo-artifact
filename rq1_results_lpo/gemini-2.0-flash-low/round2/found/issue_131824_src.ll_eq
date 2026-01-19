@@ -1,0 +1,7 @@
+define i1 @src(i8 noundef %i, i8 noundef %i1) {
+bb:
+  %0 = trunc i8 %i to i1
+  %1 = trunc i8 %i1 to i1
+  %2 = and i1 %0, %1
+  ret i1 %2
+}

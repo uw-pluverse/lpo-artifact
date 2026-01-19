@@ -1,0 +1,31 @@
+assistant: define i32 @src(i64 %3) #0 {
+entry:
+  %4 = icmp slt i64 %3, 1
+  %5 = zext i1 %4 to i32
+  ret i32 %5
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Value mismatch
+Example:
+i64 %#0 = #x8000000020000000 (9223372037391646720, -9223372036317904896)
+Source:
+i64 %#1 = #x800000001fffffff (9223372037391646719, -9223372036317904897)
+i64 %#2 = #x7fffffffdfffffff (9223372036317904895)
+i64 %not.i.i20 = #x000000001fffffff (536870911)
+i64 %shr.i.i21 = #x0000000000000000 (0)
+i32 %#3 = #x00000000 (0)
+Target:
+i1 %#1 = #x1 (1)
+i32 %#2 = #x00000001 (1)
+Source value: #x00000000 (0)
+Target value: #x00000001 (1)```
+Please output a correct optimized function based on the error message.
+assistant: define i32 @src(i64 %3) #0 {
+entry:
+  %4 = add i64 %3, -1
+  %5 = xor i64 %3, -1
+  %not.i.i20 = and i64 %4, %5
+  %shr.i.i21 = lshr i64 %not.i.i20, 63
+  %6 = trunc i64 %shr.i.i21 to i32
+  ret i32 %6
+}

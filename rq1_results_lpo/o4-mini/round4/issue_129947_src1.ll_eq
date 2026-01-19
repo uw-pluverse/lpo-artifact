@@ -1,0 +1,7 @@
+define dso_local i32 @src(i32 noundef %0, i32 noundef %1) local_unnamed_addr #0 {
+entry:
+  %cmp = icmp ugt i32 %0, %1
+  %max = select i1 %cmp, i32 %0, i32 %1
+  %res = shl nuw i32 1, %max
+  ret i32 %res
+}

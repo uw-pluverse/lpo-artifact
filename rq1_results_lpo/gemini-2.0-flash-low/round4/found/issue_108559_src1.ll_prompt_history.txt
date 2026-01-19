@@ -1,0 +1,11 @@
+assistant: already optimal
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_3xkb5nuu:1:1: error: expected top-level entity
+already optimal
+^
+
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i8 %x1, i8 %x2, i8 %y) {
+  %ret = icmp eq i8 %x1, %x2
+  ret i1 %ret
+}

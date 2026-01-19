@@ -1,0 +1,664 @@
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}
+;Function attributes: noinline norecurse optnone ssp uwtable
+define i64 @src(i
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_r90uyj1f:8:12: error: invalid redefinition of function 'src'
+define i64 @src(i64 %a) {
+           ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i64 @src(i64 %a) {
+  %shl = shl i64 %a, 5
+  %add = add i64 %shl, 47
+  %and = and i64 %add, -32
+  ret i64 %and
+}

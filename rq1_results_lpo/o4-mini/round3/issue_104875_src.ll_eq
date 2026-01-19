@@ -1,0 +1,8 @@
+define i8 @src(i32 %input) {
+entry:
+  %neg = icmp slt i32 %input, 0
+  %clamped = select i1 %neg, i32 0, i32 %input
+  %sat = tail call i32 @llvm.umin.i32(i32 %clamped, i32 255)
+  %res = trunc i32 %sat to i8
+  ret i8 %res
+}

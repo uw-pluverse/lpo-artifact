@@ -1,0 +1,45 @@
+assistant: define i8 @src(i32 %input) {
+entry:
+  %sat = call i32 @llvm.ussat.i32(i32 %input, i32 8)
+  %res = trunc i32 %sat to i8
+  ret i8 %res
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Source is more defined than target
+Example:
+i32 %input = poison
+Source:
+i1 %#1 = poison
+i32 %#2 = poison
+i8 %#3 = poison
+i8 %#4 = poison
+SOURCE MEMORY STATE
+===================
+NON-LOCAL BLOCKS:
+Block 0 >	size: 0	align: 1	alloc type: 0	alive: false	address: 0
+Block 1 >	size: 0	align: 1	alloc type: 0	alive: true	address: 4
+Target:
+Function @llvm.ussat.i32 triggered UB```
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i32 %input) {
+entry:
+  %neg = icmp slt i32 %input, 0
+  %clamped = select i1 %neg, i32 0, i32 %input
+  %sat = tail call i32 @llvm.umin.i32(i32 %clamped, i32 255)
+  %res = trunc nuw i32 %sat to i8
+  ret i8 %res
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_2923wxm2:6:16: error: expected type
+  %res = trunc nuw i32 %sat to i8
+               ^
+
+Please output a correct optimized function based on the error message.
+assistant: define i8 @src(i32 %input) {
+entry:
+  %neg = icmp slt i32 %input, 0
+  %clamped = select i1 %neg, i32 0, i32 %input
+  %sat = tail call i32 @llvm.umin.i32(i32 %clamped, i32 255)
+  %res = trunc i32 %sat to i8
+  ret i8 %res
+}

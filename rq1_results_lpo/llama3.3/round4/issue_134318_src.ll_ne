@@ -1,0 +1,6 @@
+define noundef i8 @src(i8 noundef %x, i8 noundef %y, i8 noundef %z) {
+start:
+  %1 = mul i8 %y, %z
+  %_0 = udiv i8 %x, %1
+  ret i8 %_0
+}

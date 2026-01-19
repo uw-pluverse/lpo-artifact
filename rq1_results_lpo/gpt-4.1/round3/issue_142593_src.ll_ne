@@ -1,0 +1,7 @@
+define i1 @src(i32 %0, ptr writeonly %p) local_unnamed_addr #0 {
+common.ret1:
+  %.lobit = lshr i32 %0, 31
+  store i32 %.lobit, ptr %p, align 1
+  %common.ret1.op = icmp slt i32 %0, 0
+  ret i1 %common.ret1.op
+}

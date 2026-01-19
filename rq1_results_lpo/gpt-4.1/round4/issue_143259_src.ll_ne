@@ -1,0 +1,6 @@
+define dso_local i32 @src(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp ne i32 %0, 0
+  %3 = zext i1 %2 to i32
+  %5 = add i32 %3, -1
+  ret i32 %5
+}

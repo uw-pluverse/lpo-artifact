@@ -1,0 +1,5 @@
+define i1 @src(i32 %0, i32 %1) local_unnamed_addr #0 {
+common.ret:
+  %3 = icmp ule i32 %1, %0
+  ret i1 %3
+}

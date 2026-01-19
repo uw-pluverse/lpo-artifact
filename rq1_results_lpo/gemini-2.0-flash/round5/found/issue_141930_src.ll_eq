@@ -1,0 +1,5 @@
+define i1 @src(i16 %x) {
+  %spec.select7.i.i.i.i.i = call i16 @llvm.smax(i16 %x, i16 -128)
+  %cmp = icmp slt i16 %spec.select7.i.i.i.i.i, 0
+  ret i1 %cmp
+}

@@ -1,0 +1,42 @@
+assistant: define noundef i64 @src(i64 noundef %x) {
+  %add = add i64 %x, 1
+  %shl = shl nuw i64 %x, 1
+  %max = max i64 %add, %shl
+  ret i64 %max
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_zts0cx_6:4:10: error: expected instruction opcode
+  %max = max i64 %add, %shl
+         ^
+
+Please output a correct optimized function based on the error message.
+assistant: define noundef i64 @src(i64 noundef %x) {
+  %x2 = shl nuw i64 %x, 1
+  %x1 = add i64 %x, 1
+  %max = call i64 @llvm.max.i64(i64 %x2, i64 %x1)
+  ret i64 %max
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Source is more defined than target
+Example:
+i64 noundef %x = #x0000000000000000 (0)
+Source:
+i64 %x2 = #x0000000000000000 (0)
+i64 %x1 = #x0000000000000001 (1)
+i64 %max = #x0000000000000001 (1)
+SOURCE MEMORY STATE
+===================
+NON-LOCAL BLOCKS:
+Block 0 >	size: 0	align: 1	alloc type: 0	alive: false	address: 0
+Block 1 >	size: 0	align: 8	alloc type: 0	alive: true	address: 8
+Target:
+i64 %x2 = #x0000000000000000 (0)
+i64 %x1 = #x0000000000000001 (1)
+Function @llvm.max.i64 triggered UB```
+Please output a correct optimized function based on the error message.
+assistant: define noundef i64 @src(i64 noundef %x) {
+  %x2 = shl nuw i64 %x, 1
+  %x1 = add i64 %x, 1
+  %max = call i64 @llvm.max.i64(i64 %x2, i64 %x1)
+  ret i64 %max
+}

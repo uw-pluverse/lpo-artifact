@@ -1,0 +1,6 @@
+define i1 @src(i8 %x1, i8 %x2, i8 %y) {
+entry:
+  %cmp = icmp eq i8 %x1, %x2
+  %ret = select i1 %cmp, i1 true, i1 false
+  ret i1 %ret
+}

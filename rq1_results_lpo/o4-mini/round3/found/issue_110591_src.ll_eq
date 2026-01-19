@@ -1,0 +1,5 @@
+define dso_local noundef float @src(i1 noundef %0) local_unnamed_addr #0 {
+entry:
+  %1 = select i1 %0, float 2.000000e+00, float 1.000000e+00
+  ret float %1
+}

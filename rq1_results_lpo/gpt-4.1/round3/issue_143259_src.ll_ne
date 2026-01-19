@@ -1,0 +1,5 @@
+define dso_local i32 @src(i32 noundef %0) local_unnamed_addr #0 {
+  %2 = icmp sgt i32 %0, 0
+  %3 = select i1 %2, i32 1, i32 -1
+  ret i32 %3
+}

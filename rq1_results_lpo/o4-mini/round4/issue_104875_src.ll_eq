@@ -1,0 +1,7 @@
+define i8 @src(i32 %input) {
+entry:
+  %0 = call i32 @llvm.smax.i32(i32 %input, i32 0)
+  %1 = call i32 @llvm.smin.i32(i32 %0, i32 255)
+  %2 = trunc i32 %1 to i8
+  ret i8 %2
+}

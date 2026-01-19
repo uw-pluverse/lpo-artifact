@@ -1,0 +1,6 @@
+define i1 @src(i16 %v19, i64 %v20) {
+entry:
+  %v20_low16 = trunc i64 %v20 to i16
+  %cmp = icmp ugt i16 %v20_low16, %v19
+  ret i1 %cmp
+}

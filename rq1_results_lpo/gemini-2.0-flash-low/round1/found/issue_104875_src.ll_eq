@@ -1,0 +1,9 @@
+declare i32 @llvm.smax.i32(i32, i32)
+declare i32 @llvm.smin.i32(i32, i32)
+
+define i8 @src(i32 %input) {
+  %clamped_lower = tail call i32 @llvm.smax.i32(i32 %input, i32 0)
+  %clamped_upper = tail call i32 @llvm.smin.i32(i32 %clamped_lower, i32 255)
+  %result = trunc i32 %clamped_upper to i8
+  ret i8 %result
+}

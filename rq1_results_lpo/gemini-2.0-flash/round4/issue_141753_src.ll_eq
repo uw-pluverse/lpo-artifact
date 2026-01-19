@@ -1,0 +1,6 @@
+define i1 @src(i8 %arg) {
+  %cmp1 = icmp eq i8 %arg, 1
+  %cmp2 = icmp eq i8 %arg, 3
+  %or = or i1 %cmp1, %cmp2
+  ret i1 %or
+}

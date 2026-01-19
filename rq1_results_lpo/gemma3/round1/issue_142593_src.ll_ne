@@ -1,0 +1,6 @@
+define i1 @src(i32 %0, ptr writeonly %p) local_unnamed_addr #0 {
+entry:
+  %cmp = icmp slt i32 %0, 0
+  store i32 %0, ptr %p, align 1
+  ret i1 %cmp
+}

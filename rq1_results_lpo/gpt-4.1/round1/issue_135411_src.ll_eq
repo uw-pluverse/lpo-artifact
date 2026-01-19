@@ -1,0 +1,6 @@
+define i64 @src(i64 %a) {
+  %mul = mul i64 %a, 32
+  %add = add i64 %mul, 32
+  %and = and i64 %add, -32
+  ret i64 %and
+}

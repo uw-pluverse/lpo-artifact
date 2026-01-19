@@ -1,0 +1,5 @@
+define i64 @src(i64 %a) {
+  %add_one = add i64 %a, 1
+  %shl_final = shl i64 %add_one, 5
+  ret i64 %shl_final
+}

@@ -1,0 +1,9 @@
+define i128 @src(i32 noundef %x) {
+entry:
+  %0 = sext i32 %x to i128
+  %1 = ashr i32 %x, 31
+  %2 = sext i32 %1 to i128
+  %3 = shl i128 %2, 64
+  %4 = or i128 %3, %0
+  ret i128 %4
+}

@@ -1,0 +1,28 @@
+assistant: define i1 @src(i16 %x) {
+  %clamped = call i8 @llvm.ssat(i16 %x, i8 127, i8 -128)
+  %cmp = icmp slt i8 %clamped, 0
+  ret i1 %cmp
+}
+user: The IR you provide is not equivalent to the original one. Below is a counterexample output by Alive2:
+```ERROR: Source is more defined than target
+Example:
+i16 %x = poison
+Source:
+i16 %spec.select7.i.i.i.i.i = poison
+i16 %.08.i.i.i.i.i = poison
+i8 %trunc = poison
+i1 %cmp = poison
+SOURCE MEMORY STATE
+===================
+NON-LOCAL BLOCKS:
+Block 0 >	size: 0	align: 1	alloc type: 0	alive: false	address: 0
+Block 1 >	size: 0	align: 1	alloc type: 0	alive: true	address: 4
+Target:
+Function @llvm.ssat triggered UB```
+Please output a correct optimized function based on the error message.
+assistant: define i1 @src(i16 %x) {
+  %spec.select7.i.i.i.i.i = call i16 @llvm.smax(i16 %x, i16 -128)
+  %.08.i.i.i.i.i = call i16 @llvm.smin(i16 %spec.select7.i.i.i.i.i, i16 127)
+  %cmp = icmp slt i16 %.08.i.i.i.i.i, 0
+  ret i1 %cmp
+}

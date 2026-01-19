@@ -1,0 +1,7 @@
+define i32 @src(i32 %0, i1 zeroext %1) {
+entry:
+  %2 = zext i1 %1 to i32
+  %3 = icmp ule i32 %0, %2
+  %4 = zext i1 %3 to i32
+  ret i32 %4
+}

@@ -1,0 +1,4 @@
+define i32 @src(i32 %x) {
+  %result = xor i32 %x, -64
+  ret i32 %result
+}

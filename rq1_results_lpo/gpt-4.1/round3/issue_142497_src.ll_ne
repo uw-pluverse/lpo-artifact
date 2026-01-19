@@ -1,0 +1,8 @@
+define i32 @src(i32 noundef %v) unnamed_addr #0 {
+start:
+  %0 = tail call i32 @llvm.ctlz.i32(i32 %v, i1 false)
+  %_2 = sub nuw nsw i32 32, %0
+  %_41 = lshr i32 %_2, 3
+  %_0.sroa.0.0 = add nuw nsw i32 %_41, 3
+  ret i32 %_0.sroa.0.0
+}

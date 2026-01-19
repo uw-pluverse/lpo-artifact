@@ -1,0 +1,15 @@
+assistant: already optimal
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_9jx0my5z:1:1: error: expected top-level entity
+already optimal
+^
+
+Please output a correct optimized function based on the error message.
+assistant: define i128 @src(i32 noundef %x) {
+entry:
+  %0 = sext i32 %x to i64
+  %1 = sext i32 %x to i128
+  %2 = shl i128 %1, 96
+  %3 = ashr i128 %2, 96
+  ret i128 %3
+}

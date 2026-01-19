@@ -1,0 +1,5 @@
+define i1 @src(i16 %x) {
+entry:
+  %cmp = icmp slt i16 %x, 0
+  ret i1 %cmp
+}

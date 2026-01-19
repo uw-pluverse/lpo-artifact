@@ -1,0 +1,6 @@
+define i32 @src(i64 %3) #0 {
+entry:
+  %is.zero = icmp eq i64 %3, 0
+  %result = select i1 %is.zero, i32 1, i32 0
+  ret i32 %result
+}

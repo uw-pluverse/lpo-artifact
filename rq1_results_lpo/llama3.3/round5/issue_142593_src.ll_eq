@@ -1,0 +1,10 @@
+define i1 @src(i32 %0, ptr writeonly %p) local_unnamed_addr #0 {
+entry:
+  %1 = icmp slt i32 %0, 0
+  %2 = lshr i32 %0, 31
+  store i32 %2, ptr %p, align 1
+  %3 = trunc i32 %2 to i1
+  %4 = xor i1 %3, true
+  %5 = select i1 %4, i1 %1, i1 false
+  ret i1 %5
+}

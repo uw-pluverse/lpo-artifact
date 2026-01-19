@@ -1,0 +1,14 @@
+assistant: define dso_local noundef float @src(i1 noundef %0) local_unnamed_addr #0 {
+  %1 = select i1 %0, float 2.000000e+00, float 1.000000e+00
+  ret float %1
+}
+user: The following is the error output by running```opt -O3 -S``` with the IR you provided:
+opt-18: /scratch/z473xu/tmp/new_vl_uc33q:2:3: error: instruction expected to be numbered '%2' or greater
+  %1 = select i1 %0, float 2.000000e+00, float 1.000000e+00
+  ^
+
+Please output a correct optimized function based on the error message.
+assistant: define dso_local noundef float @src(i1 noundef %0) local_unnamed_addr #0 {
+  %2 = select i1 %0, float 2.000000e+00, float 1.000000e+00
+  ret float %2
+}

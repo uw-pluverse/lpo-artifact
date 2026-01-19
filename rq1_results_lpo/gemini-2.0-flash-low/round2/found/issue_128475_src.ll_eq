@@ -1,0 +1,5 @@
+define i32 @src(i32 %x) {
+  %neg_x = sub i32 0, %x
+  %res = and i32 %neg_x, 63
+  ret i32 %res
+}

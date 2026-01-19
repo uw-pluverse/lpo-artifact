@@ -1,0 +1,9 @@
+declare i32 @llvm.ctlz.i32(i32, i1 immarg)
+define noundef i32 @src(i32 noundef %v) unnamed_addr #0 {
+start:
+  %0 = tail call i32 @llvm.ctlz.i32(i32 %v, i1 false)
+  %_2 = sub nuw nsw i32 32, %0
+  %_sum = add nuw nsw i32 %_2, 7
+  %_result = lshr i32 %_sum, 3
+  ret i32 %_result
+}

@@ -1,0 +1,6 @@
+define dso_local i32 @src(i64 noundef %x) local_unnamed_addr #0 {
+entry:
+  %clz = tail call i64 @llvm.ctlz.i64(i64 %x, i1 true)
+  %res = trunc i64 %clz to i32
+  ret i32 %res
+}

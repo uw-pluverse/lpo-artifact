@@ -1,0 +1,7 @@
+define i32 @src(i32 %0, i1 zeroext %1) {
+  %is_zero = icmp eq i32 %0, 0
+  %is_le_one = icmp ule i32 %0, 1
+  %result_cond = select i1 %1, i1 %is_le_one, i1 %is_zero
+  %7 = zext i1 %result_cond to i32
+  ret i32 %7
+}
