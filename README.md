@@ -3,7 +3,8 @@
 ## Results of RQ1
 
 The benchmarks are saved in ```previously_reported```, and the raw results of LPO are in ```rq1_results_lpo```.
-Run ```python parse_rq1_results.py``` to get detailed information about the results. Souper's results are in ```rq1_results_souper```.
+Run ```python parse_rq1_results.py``` to get detailed information about the results. 
+The results of Souper and Minotaur are in ```rq1_results_souper``` and ```rq1_results_minotaur``` respectively.
 
 
 ## Steps to launch LPO
